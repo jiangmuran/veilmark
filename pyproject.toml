@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "veilmark"
+version = "1.0.0"
+description = "Invisible, error-corrected, authenticated text watermarking"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "jmr" }]
+keywords = [
+    "watermark",
+    "steganography",
+    "provenance",
+    "zero-width",
+    "reed-solomon",
+    "unicode",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Text Processing",
+    "Typing :: Typed",
+]
+dependencies = ["cryptography>=41.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/jiangmuran/veilmark"
+Repository = "https://github.com/jiangmuran/veilmark"
+Issues = "https://github.com/jiangmuran/veilmark/issues"
+
+[project.scripts]
+veilmark = "veilmark.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/veilmark"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["interop: cross-checks against the JavaScript reference implementation"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
